@@ -55,5 +55,5 @@ terraform destroy
 
 ## Evidence status
 
-The code is complete and ready to deploy. Real deployment screenshots must be captured from the AWS account after a successful apply; sample or fabricated evidence is intentionally not included.
+Both assignment configurations passed `terraform init -backend=false` and `terraform validate` in [GitHub Actions](https://github.com/abubakarmohamed170302-svg/Terraform-notes/actions/runs/50475404777). The WordPress bootstrap script also passed a shell syntax check. Live AWS provisioning and endpoint verification remain outstanding; real deployment screenshots must be captured after a successful apply.
 
