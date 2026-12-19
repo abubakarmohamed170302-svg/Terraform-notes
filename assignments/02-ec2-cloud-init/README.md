@@ -110,4 +110,4 @@ terraform destroy
 
 Deployed and verified in AWS London (`eu-west-2`). The account's one-vCPU quota required switching from the default `t3.micro` to `t2.micro`. Terraform created the security group, then a fresh plan successfully provisioned the instance. The command `curl "$(terraform output -raw nginx_url)"` returned the custom HTML with the expected heading **NGINX deployed successfully**. This confirms the application was reachable and the automated bootstrap succeeded for this run. No account identifiers or endpoint addresses are included here.
 
-Cleanup verification is pending.
+Cleanup was verified immediately afterwards: the reviewed destroy plan completed with **0 added, 0 changed, 2 destroyed** (the EC2 instance and its security group). The root EBS volume was configured to delete on instance termination. This completes the demonstrated Terraform lifecycle for this lab.
