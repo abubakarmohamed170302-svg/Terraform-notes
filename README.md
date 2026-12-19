@@ -1,8 +1,10 @@
 # Terraform Notes
 
-Beginner-friendly Terraform revision notes and practical AWS examples completed during the CoderCo DevOps Academy.
+This repository documents my Terraform learning and practical Infrastructure as Code exercises from the CoderCo DevOps Academy.
 
-## Contents
+---
+
+## Repository Contents
 
 1. [Terraform and Infrastructure as Code](./01-terraform-and-iac.md)
 2. [Installation, Providers and Core Workflow](./02-installation-providers-workflow.md)
@@ -12,24 +14,31 @@ Beginner-friendly Terraform revision notes and practical AWS examples completed 
 6. [Variables, Locals and Outputs](./06-variables-locals-outputs.md)
 7. [Terraform Modules](./07-modules.md)
 8. [Best Practices and Interview Questions](./08-best-practices-interview.md)
+9. [Advanced Terraform: Expressions and Meta-Arguments](./09-advanced-terraform.md)
 
-## Final assignments
+---
 
-Two deployment-ready projects demonstrate the Terraform concepts covered in the module:
+## Final Assignments
+
+Two assignment codebases demonstrate the Terraform concepts covered in the module. Live AWS deployment and screenshot evidence are pending:
 
 1. [Deploy WordPress on AWS](./assignments/01-wordpress-aws/README.md)
 2. [Deploy NGINX with Cloud-Init](./assignments/02-ec2-cloud-init/README.md)
 
 [View the final assignments overview](./assignments/README.md)
 
-## Core workflow
+---
+
+## Core Workflow
 
 ```text
 Write configuration -> terraform fmt -> terraform init -> terraform validate
         -> terraform plan -> review -> terraform apply -> verify
 ```
 
-## Essential commands
+---
+
+## Essential Commands
 
 | Command | Purpose |
 |---|---|
@@ -44,11 +53,16 @@ Write configuration -> terraform fmt -> terraform init -> terraform validate
 | `terraform state list` | List resources recorded in state |
 | `terraform import` | Associate an existing object with a resource address |
 
-## Practice project
+---
 
-The [`examples/ec2`](./examples/ec2) directory contains a reusable example that creates an AWS EC2 instance using input variables, locals, validation and outputs.
+## Practice Projects
+
+- [AWS EC2 example](./examples/ec2) — a reusable configuration that uses input variables, locals, validation and outputs.
+- [Advanced expressions lab](./examples/advanced-expressions/README.md) — practise loops, functions and templates using local Terraform resources without provisioning AWS infrastructure. Runtime verification pending.
 
 > Never commit AWS credentials, private keys, state files, plan files or sensitive variable values.
+
+---
 
 ## Author
 
