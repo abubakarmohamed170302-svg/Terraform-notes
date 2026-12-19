@@ -78,3 +78,12 @@ variable "database_user" {
   }
 }
 
+variable "http_cidr" {
+  description = "Trusted IPv4 CIDR for HTTP access; restrict to your public IP during setup"
+  type        = string
+
+  validation {
+    condition     = can(cidrnetmask(var.http_cidr)) && var.http_cidr != "0.0.0.0/0"
+    error_message = "Use a trusted IPv4 CIDR, not unrestricted 0.0.0.0/0."
+  }
+}

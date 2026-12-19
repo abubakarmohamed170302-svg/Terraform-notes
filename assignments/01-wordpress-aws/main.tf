@@ -36,15 +36,15 @@ resource "random_password" "database" {
 
 resource "aws_security_group" "wordpress" {
   name_prefix = "${local.name}-wordpress-"
-  description = "Allow public HTTP access to the WordPress lab"
+  description = "Allow approved HTTP access to the WordPress lab"
   vpc_id      = var.vpc_id
 
   ingress {
-    description = "Public HTTP"
+    description = "Approved HTTP client network"
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [var.http_cidr]
   }
 
   dynamic "ingress" {

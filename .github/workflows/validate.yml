@@ -1,0 +1,46 @@
+name: Validate Terraform assignments
+on:
+  push:
+    paths:
+      - 'assignments/**'
+      - '.github/workflows/validate.yml'
+  pull_request:
+    paths:
+      - 'assignments/**'
+      - '.github/workflows/validate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: [assignments/01-wordpress-aws, assignments/02-ec2-cloud-init]
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_wrapper: false
+      - name: Initialise without remote backend
+        run: terraform init -backend=false -input=false
+      - name: Validate configuration
+        run: terraform validate
+      - name: Check WordPress bootstrap shell syntax
+        if: matrix.directory == 'assignments/01-wordpress-aws'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s = Path("wordpress-user-data.sh.tftpl").read_text()
+          for key, value in {"database_name":"wordpress", "database_user":"wordpress_user", "database_password":"ExampleOnly123"}.items():
+              s = s.replace("${"+key+"}", value)
+          Path("/tmp/wordpress-bootstrap.sh").write_text(s.replace("$${", "${"))
+          PY
+          bash -n /tmp/wordpress-bootstrap.sh
