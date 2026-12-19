@@ -136,3 +136,11 @@ terraform destroy
 
 Destroy the lab after testing to prevent unnecessary AWS charges.
 
+## Live deployment verification — 19 December 2026
+
+- AWS London (`eu-west-2`), Ubuntu EC2, using `t2.micro` to fit a one-vCPU account quota.
+- Terraform provisioned the EC2 instance, security group and random database password.
+- The WordPress installation page loaded through the instance's restricted HTTP endpoint. The temporary site setup completed and the administrator dashboard displayed successfully, confirming the web application and database integration.
+- The reviewed destroy plan completed with **0 added, 0 changed, 3 destroyed**: EC2 instance, security group and Terraform-managed random password. The root volume was configured to delete on termination.
+
+This was a disposable, non-production lab; no real user credentials or personal data were entered in the website. No account IDs, endpoint IP addresses, screenshot credentials or Terraform state are included in the published evidence.

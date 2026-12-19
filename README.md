@@ -20,7 +20,7 @@ This repository documents my Terraform learning and practical Infrastructure as 
 
 ## Final Assignments
 
-Two assignment codebases demonstrate the Terraform concepts covered in the module. Live AWS deployment and screenshot evidence are pending:
+Both assignments were deployed, verified and destroyed in AWS London on 19 December 2026. The automated validation and live verification summaries are linked below; screenshots are retained privately pending approval to publish cropped copies.
 
 1. [Deploy WordPress on AWS](./assignments/01-wordpress-aws/README.md)
 2. [Deploy NGINX with Cloud-Init](./assignments/02-ec2-cloud-init/README.md)

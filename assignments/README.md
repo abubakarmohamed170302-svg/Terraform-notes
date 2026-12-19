@@ -55,5 +55,5 @@ terraform destroy
 
 ## Evidence status
 
-Both assignment configurations passed `terraform init -backend=false` and `terraform validate` in [GitHub Actions](https://github.com/abubakarmohamed170302-svg/Terraform-notes/actions/runs/50475404777). The WordPress bootstrap script also passed a shell syntax check. Live AWS provisioning and endpoint verification remain outstanding; real deployment screenshots must be captured after a successful apply.
+Both assignment configurations passed `terraform init -backend=false` and `terraform validate` in [GitHub Actions](https://github.com/abubakarmohamed170302-svg/Terraform-notes/actions/runs/50475404777). The WordPress bootstrap script also passed a shell syntax check. Both labs were then deployed and verified in AWS London on 19 December 2026. NGINX returned its custom webpage; WordPress reached its working administrator dashboard after disposable setup. The account's one-vCPU quota required `t2.micro` for both deployments. Destroy completed successfully for the two NGINX resources and three WordPress Terraform resources. Screenshots were captured privately; public copies require review/redaction.
 
